@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance Dashboard — Profissional</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark">
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6 12h12M12 6v12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="brand-text">
+          <strong>FinancePro</strong>
+          <small>Dashboard</small>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#" id="menu-dashboard" class="active">Dashboard</a>
+        <a href="#" id="menu-transacoes">Transações</a>
+        <a href="#" id="menu-relatorios">Relatórios</a>
+        <a href="#" id="menu-config">Configurações</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="toggle-theme" class="btn-ghost">Tema</button>
+        
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="search">
+          <input id="search" placeholder="Pesquisar transação..." />
+        </div>
+        <div class="top-actions">
+          <button id="export-csv" class="btn">Exportar CSV</button>
+          <button id="export-pdf" class="btn ghost">Exportar PDF</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="panel">
+        <h1>Painel</h1>
+        <div class="cards">
+          <div class="card">
+            <div class="card-info">
+              <small>Receitas</small>
+              <h2 id="total-receitas">R$ 0,00</h2>
+            </div>
+            <div class="card-icon">💵</div>
+          </div>
+
+          <div class="card">
+            <div class="card-info">
+              <small>Despesas</small>
+              <h2 id="total-despesas">R$ 0,00</h2>
+            </div>
+            <div class="card-icon">🧾</div>
+          </div>
+
+          <div class="card">
+            <div class="card-info">
+              <small>Saldo</small>
+              <h2 id="saldo-geral">R$ 0,00</h2>
+            </div>
+            <div class="card-icon">⚖️</div>
+          </div>
+
+          <div class="card">
+            <div class="card-info">
+              <small>Meta Mensal</small>
+              <h2 id="meta-status">—</h2>
+            </div>
+            <div class="card-icon">🎯</div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="chart card">
+            <h3>Despesas por Categoria</h3>
+            <div style="width:250px; margin:auto;">
+                <canvas id="chart-pie"></canvas>
+        </div>
+            
+          </div>
+
+          <div class="chart card">
+            <h3>Despesas x Receitas</h3>
+            <canvas id="chart-bar"></canvas>
+          </div>          
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section id="transacoes" class="panel hidden">
+        <h1>Transações</h1>
+
+        <form id="form-transacao" class="form-grid">
+          <input id="descricao" placeholder="Descrição" required />
+          <input id="valor" type="text" step="0.01" placeholder="Valor (R$)" required />
+          <select id="tipo">
+            <option value="receita">Receita</option>
+            <option value="despesa">Despesa</option>
+          </select>
+          <input id="data" type="date" />
+          <select id="categoria">
+            <option>Salário</option>
+            <option>Alimentação</option>
+            <option>Transporte</option>
+            <option>Casa</option>
+            <option>Contas</option>
+            <option>Lazer</option>
+            <option>Saúde</option>
+            <option>Outros</option>
+          </select>
+          <div class="form-actions">
+            <button type="submit" class="btn">Adicionar</button>
+            <button type="button" id="btn-clear" class="btn ghost">Limpar</button>
+          </div>
+        </form>
+
+        <div class="table-actions">
+          <select id="filtro-categoria">
+            <option value="">Todas categorias</option>
+            <option>Salário</option>
+            <option>Alimentação</option>
+            <option>Transporte</option>
+            <option>Casa</option>
+            <option>Contas</option>
+            <option>Lazer</option>
+            <option>Saúde</option>
+            <option>Outros</option>
+          </select>
+
+          <select id="filtro-tipo">
+            <option value="">Todos os tipos</option>
+            <option value="receita">Receita</option>
+            <option value="despesa">Despesa</option>
+          </select>
+
+          <input id="filtro-data" type="month" />
+        </div>
+
+        <div class="table-wrap">
+          <table class="transactions">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Tipo</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-transacoes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="relatorios" class="panel hidden">
+        <h1>Relatórios</h1>
+        <p>Relatórios avançados em breve. Exportação CSV pronta.</p>
+      </section>
+
+      <section class="objetivos">
+  <div class="titulo-section">
+    <h2>🎯 Objetivos Financeiros</h2>
+  </div>
+
+  <form id="form-objetivo" class="form-objetivo">
+    <input type="text" id="nomeObjetivo" placeholder="Nome do objetivo (ex: Notebook novo)" required>
+    <input type="number" id="valorMeta" placeholder="Meta (R$)" required>
+    <input type="number" id="valorAtual" placeholder="Atual (R$)" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <div id="lista-objetivos" class="lista-objetivos"></div>
+</section>
+    </main>
+  </div>
+
+  <!-- Modal de Edição -->
+  <div id="modal-editar" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Editar Transação</h2>
+        <button class="close-modal">×</button>
+      </div>
+      <form id="form-editar">
+        <input id="edit-descricao" type="text" placeholder="Descrição" required />
+        <input id="edit-valor" type="text" placeholder="Valor (R$)" required />
+        <select id="edit-tipo" required>
+          <option value="receita">Receita</option>
+          <option value="despesa">Despesa</option>
+        </select>
+        <input id="edit-data" type="date" required />
+        <select id="edit-categoria" required>
+          <option>Salário</option>
+          <option>Alimentação</option>
+          <option>Transporte</option>
+          <option>Casa</option>
+          <option>Contas</option>
+          <option>Lazer</option>
+          <option>Saúde</option>
+          <option>Outros</option>
+        </select>
+        <div class="form-actions">
+          <button type="submit" class="btn">Salvar</button>
+          <button type="button" class="btn ghost close-modal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/objetivos.js"></script>
+</body>
+</html>
